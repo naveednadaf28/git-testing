@@ -1,0 +1,18 @@
+name: Check App Config
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  check-port:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download repo code
+        uses: actions/checkout@v4
+
+      - name: Verify PORT is set in app.log
+        run: |
+          echo "Checking app.log file..."
+          cat app.log
+          grep "PORT=" app.log
